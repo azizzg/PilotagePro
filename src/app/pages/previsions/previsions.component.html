@@ -1,0 +1,199 @@
+
+<div class="forecast-page">
+  <!-- Page header -->
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">INTELLIGENCE COMMERCIALE</p>
+      <h1>Prévisions des ventes</h1>
+      <p class="subtitle">
+        Anticipez l’évolution des ventes grâce à l’analyse prédictive.
+      </p>
+    </div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      Prévision par Machine Learning
+    </div>
+  </header>
+
+  <!-- Forecast parameters -->
+  <section class="panel controls">
+    <div class="section-heading">
+      <h2>Paramètres de prévision</h2>
+      <p>Choisissez l’indicateur, la fréquence, l’horizon et le magasin.</p>
+    </div>
+
+    <div class="form-grid">
+      <!-- Indicator -->
+      <label>
+        Indicateur
+        <select [(ngModel)]="target">
+          <option value="quantity">Quantité vendue</option>
+          <option value="revenue">Chiffre d’affaires</option>
+        </select>
+      </label>
+
+      <!-- Frequency -->
+      <label>
+        Fréquence
+        <select [(ngModel)]="frequency">
+          <option value="weekly">Hebdomadaire</option>
+          <option value="monthly">Mensuelle</option>
+        </select>
+      </label>
+
+      <!-- Forecast horizon -->
+      <label>
+        Période à prévoir
+        <select [(ngModel)]="horizon">
+          <option [ngValue]="4">
+            {{ frequency === 'weekly'
+              ? 'Les 4 prochaines semaines'
+              : 'Les 4 prochains mois' }}
+          </option>
+
+          <option [ngValue]="8">
+            {{ frequency === 'weekly'
+              ? 'Les 8 prochaines semaines'
+              : 'Les 8 prochains mois' }}
+          </option>
+
+          <option [ngValue]="12">
+            {{ frequency === 'weekly'
+              ? 'Les 12 prochaines semaines'
+              : 'Les 12 prochains mois' }}
+          </option>
+        </select>
+      </label>
+
+      <!-- Store filter -->
+     
+<label>
+  Magasin
+  <select
+    id="magasin"
+    name="magasin"
+    [(ngModel)]="selectedStore"
+    [disabled]="storesLoading || stores.length === 1">
+
+    <option value="">Tous les magasins</option>
+    <option *ngFor="let store of stores" [value]="store">
+      {{ store }}
+    </option>
+  </select>
+</label>
+
+
+      <!-- Centered forecast button -->
+      <div class="forecast-action">
+        <button
+          type="button"
+          (click)="loadForecast()"
+          [disabled]="loading || storesLoading">
+
+          {{ loading ? 'Calcul en cours…' : 'Générer les prévisions' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error message -->
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <!-- Loading message -->
+  <div class="loading-message" *ngIf="loading">
+    Analyse des données et génération des prévisions…
+  </div>
+
+  <!-- Forecast results -->
+  <ng-container *ngIf="result as forecast">
+
+    <!-- Historical data notice -->
+    <div class="notice">
+      <strong>À noter :</strong>
+      les prévisions reposent sur les données historiques disponibles
+      jusqu’au {{ forecast.data_through | date:'dd/MM/yyyy' }}.
+      Elles constituent une estimation et non une garantie des ventes futures.
+    </div>
+
+    <!-- KPI cards -->
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span>Nombre de périodes prévues</span>
+        <strong>{{ forecast.forecasts.length }}</strong>
+        <small>Selon l’horizon choisi</small>
+      </article>
+
+      <article class="kpi-card">
+        <span>Moyenne prévue</span>
+        <strong>
+          {{ averageForecast | number:'1.0-2' }}
+          {{ target === 'revenue' ? 'TND' : 'unités' }}
+        </strong>
+        <small>
+          {{ target === 'revenue'
+            ? 'Chiffre d’affaires moyen estimé par période'
+            : 'Quantité moyenne estimée par période' }}
+        </small>
+      </article>
+
+      <article class="kpi-card">
+        <span>Dernière donnée historique</span>
+        <strong>{{ forecast.data_through | date:'dd/MM/yyyy' }}</strong>
+        <small>Fin de la période observée</small>
+      </article>
+    </section>
+
+    <!-- Forecast chart -->
+    <section class="panel chart-panel">
+      <div class="section-heading">
+        <h2>Évolution prévisionnelle</h2>
+        <p>Valeurs estimées pour les prochaines périodes.</p>
+      </div>
+
+      <div class="chart-container">
+        <canvas #forecastCanvas></canvas>
+      </div>
+    </section>
+
+    <!-- Forecast details table -->
+    <section class="panel table-panel">
+      <div class="section-heading">
+        <h2>Détail des prévisions</h2>
+        <p>Consultez les valeurs estimées pour chaque période.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Période</th>
+              <th>Indicateur</th>
+              <th>Valeur prévue</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let point of forecast.forecasts">
+              <td>{{ point.date | date:'dd/MM/yyyy' }}</td>
+
+              <td>
+                {{ target === 'quantity'
+                  ? 'Quantité vendue'
+                  : 'Chiffre d’affaires' }}
+              </td>
+
+              <td class="numeric">
+                {{ point.forecast | number:'1.0-2' }}
+                {{ target === 'revenue' ? 'TND' : 'unités' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </ng-container>
+</div>

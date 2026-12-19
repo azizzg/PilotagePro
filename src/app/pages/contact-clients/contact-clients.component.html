@@ -1,0 +1,144 @@
+
+<div class="contact-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">RELATION CLIENT</p>
+      <h1>Contact clients</h1>
+      <p class="subtitle">
+        Contactez directement vos clients depuis votre espace de travail.
+      </p>
+    </div>
+
+    <div class="client-count">
+      <span class="count-number">{{ clients.length }}</span>
+      <span>clients disponibles</span>
+    </div>
+  </header>
+
+  <div class="contact-layout">
+    <section class="panel clients-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Liste des clients</h2>
+          <p>Recherchez et sélectionnez un destinataire.</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [(ngModel)]="search"
+          placeholder="Nom, email ou ville..."
+          aria-label="Rechercher un client">
+      </div>
+
+      <p *ngIf="loading" class="status-message">
+        Chargement des clients...
+      </p>
+
+      <p *ngIf="error" class="alert error">{{ error }}</p>
+
+      <div class="client-list" *ngIf="!loading">
+        <button
+          type="button"
+          class="client-item"
+          *ngFor="let client of filteredClients"
+          [class.selected]="selectedClient?.id === client.id"
+          [disabled]="!client.Email"
+          (click)="selectClient(client)">
+
+          <span class="client-avatar">
+            {{ (client.Nom_Client || '?').charAt(0).toUpperCase() }}
+          </span>
+
+          <span class="client-info">
+            <strong>{{ client.Nom_Client || 'Nom inconnu' }}</strong>
+            <span>{{ client.Email || 'Aucun email disponible' }}</span>
+            <small>{{ client.Ville || 'Ville inconnue' }}</small>
+          </span>
+
+          <span
+            class="selection-mark"
+            *ngIf="selectedClient?.id === client.id">
+            ✓
+          </span>
+        </button>
+
+        <p
+          class="empty-state"
+          *ngIf="filteredClients.length === 0">
+          Aucun client trouvé.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel compose-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Rédiger un email</h2>
+          <p>Préparez votre message avant l’envoi.</p>
+        </div>
+        <span class="mail-icon">✉</span>
+      </div>
+
+      <div class="recipient-box">
+        <span class="recipient-label">DESTINATAIRE</span>
+
+        <ng-container *ngIf="selectedClient; else noRecipient">
+          <strong>{{ selectedClient.Nom_Client }}</strong>
+          <span>{{ selectedClient.Email }}</span>
+        </ng-container>
+
+        <ng-template #noRecipient>
+          <span class="muted">
+            Sélectionnez un client dans la liste.
+          </span>
+        </ng-template>
+      </div>
+
+      <form (ngSubmit)="sendEmail()">
+        <label for="subject">Objet de l’email</label>
+        <input
+          id="subject"
+          type="text"
+          name="subject"
+          [(ngModel)]="subject"
+          placeholder="Ex. : Offre spéciale pour vous"
+          required
+          maxlength="200">
+
+        <label for="message">Votre message</label>
+        <textarea
+          id="message"
+          name="message"
+          [(ngModel)]="message"
+          placeholder="Bonjour,&#10;&#10;Nous souhaitons vous informer..."
+          rows="9"
+          required
+          maxlength="10000"></textarea>
+
+        <p *ngIf="success" class="alert success">
+          ✓ {{ success }}
+        </p>
+
+        <p *ngIf="error" class="alert error">
+          {{ error }}
+        </p>
+
+        <button
+          type="submit"
+          class="send-button"
+          [disabled]="sending || !selectedClient?.Email">
+
+          <span *ngIf="!sending">✉ &nbsp; Envoyer l’email</span>
+          <span *ngIf="sending">Envoi en cours...</span>
+        </button>
+
+        <p class="privacy-note">
+          Vérifiez le destinataire et le contenu avant chaque envoi.
+        </p>
+      </form>
+    </section>
+  </div>
+</div>

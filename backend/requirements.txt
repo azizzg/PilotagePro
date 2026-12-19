@@ -1,0 +1,10 @@
+Flask
+flask-cors
+Flask-Mail
+python-dotenv
+pandas
+numpy
+scikit-learn
+statsmodels
+openpyxl
+mysql-connector-python

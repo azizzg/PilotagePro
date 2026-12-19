@@ -1,0 +1,76 @@
+:host {
+display: block;
+min-height: 100vh;
+}
+
+.app-layout {
+display: flex;
+min-height: 100vh;
+background: #f5f7fb;
+color: #172033;
+font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.main-content {
+flex: 1;
+min-width: 0;
+}
+
+.topbar {
+min-height: 100px;
+padding: 22px 36px;
+background: #ffffff;
+border-bottom: 1px solid #e8edf4;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+}
+
+.eyebrow {
+margin: 0 0 7px;
+color: #64748b;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 1.7px;
+}
+
+.topbar h1 {
+margin: 0;
+font-size: 25px;
+font-weight: 750;
+letter-spacing: -0.7px;
+}
+
+.topbar-right {
+display: flex;
+align-items: center;
+gap: 9px;
+color: #526176;
+font-size: 13px;
+}
+
+.status-dot {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+background: #22c55e;
+}
+
+.page-container {
+  padding: 18px 20px;
+}
+
+@media (max-width: 768px) {
+.topbar {
+padding: 20px;
+}
+
+.page-container {
+padding: 20px;
+}
+
+.topbar-right {
+display: none;
+}
+}

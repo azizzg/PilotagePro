@@ -1,0 +1,41 @@
+
+<section class="sales-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">ANALYSE COMMERCIALE</p>
+      <h2>Analyse des produits</h2>
+      <p class="description">
+        Suivez les performances des produits, le chiffre d'affaires
+        généré et les tendances de vente.
+      </p>
+    </div>
+
+    <span class="report-badge">Rapport Power BI</span>
+  </div>
+
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <h3>Tableau de bord des produits</h3>
+        <p>
+          Comparez les produits et explorez leurs indicateurs de performance.
+        </p>
+      </div>
+
+      <span class="live-indicator">● Rapport intégré</span>
+    </div>
+
+    
+<div class="report-frame">
+  @if (reportUrl) {
+    <iframe
+      [src]="reportUrl"
+      title="Tableau de bord Power BI — Analyse des produits"
+      frameborder="0"
+      allowfullscreen="true">
+    </iframe>
+  }
+</div>
+
+  </div>
+</section>

@@ -1,0 +1,25 @@
+
+<router-outlet *ngIf="isLoginPage"></router-outlet>
+
+<div class="app-layout" *ngIf="!isLoginPage">
+  <app-sidebar></app-sidebar>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PLATEFORME DÉCISIONNELLE</p>
+        <h1>Pilotage Commercial</h1>
+      </div>
+
+      <div class="topbar-right">
+        <span class="status-dot"></span>
+        <span>Reporting décisionnel</span>
+      </div>
+    </header>
+
+    <section class="page-container">
+      <router-outlet></router-outlet>
+      <app-chatbot></app-chatbot>
+    </section>
+  </main>
+</div>

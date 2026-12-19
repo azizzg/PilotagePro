@@ -1,0 +1,40 @@
+
+<section class="sales-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">ANALYSE COMMERCIALE</p>
+      <h2>Analyse des clients</h2>
+      <p class="description">
+        Analysez la fidélité, le comportement d'achat et
+        les performances de vos clients.
+      </p>
+    </div>
+
+    <span class="report-badge">Rapport Power BI</span>
+  </div>
+
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <h3>Tableau de bord des clients</h3>
+        <p>
+          Explorez les indicateurs clients et utilisez les filtres interactifs.
+        </p>
+      </div>
+
+      <span class="live-indicator">● Rapport intégré</span>
+    </div>
+
+   
+ <div class="report-frame">
+  <iframe
+    *ngIf="reportUrl"
+    [src]="reportUrl"
+    title="Tableau de bord Power BI — Analyse des clients"
+    frameborder="0"
+    allowfullscreen="true">
+  </iframe>
+ </div>
+
+  </div>
+</section>

@@ -1,0 +1,65 @@
+
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand-logo">
+  <img src="/BeeCoders_logo.png" alt="BeeCoders company logo" />
+</div>
+
+    <p class="eyebrow">PILOTAGE COMMERCIAL</p>
+    <h1>Bienvenue</h1>
+    <p class="subtitle">
+      Connectez-vous pour accéder à votre espace décisionnel.
+    </p>
+
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <label for="email">Adresse e-mail</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="nom@entreprise.com"
+        autocomplete="username"
+        required
+        email
+      />
+
+      <label for="password">Mot de passe</label>
+      <div class="password-field">
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Votre mot de passe"
+          autocomplete="current-password"
+          required
+        />
+        <button
+          type="button"
+          class="show-password"
+          (click)="showPassword = !showPassword"
+          [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+          {{ showPassword ? 'Masquer' : 'Afficher' }}
+        </button>
+      </div>
+<div class="forgot-password-row">
+  <a routerLink="/forgot-password">Mot de passe oublié ?</a>
+</div>
+      <p class="error-message" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </p>
+
+      <button
+        class="submit-button"
+        type="submit"
+        [disabled]="loginForm.invalid || loading">
+        {{ loading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <p class="security-note">
+      Accès sécurisé à la plateforme décisionnelle.
+    </p>
+  </div>
+</div>

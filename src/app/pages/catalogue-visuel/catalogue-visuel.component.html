@@ -1,0 +1,324 @@
+
+<div class="catalog-page">
+
+  <!-- En-tête -->
+  <header class="page-header">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        ESPACE PRODUITS
+      </div>
+
+      <h1>Catalogue <span>visuel</span></h1>
+
+      <p class="page-description">
+        Explorez votre catalogue, découvrez vos produits
+        et identifiez les meilleures performances.
+      </p>
+    </div>
+
+    <div class="demo-badge">
+      <span class="demo-dot"></span>
+      Catalogue produits
+    </div>
+  </header>
+
+  <!-- Indicateurs -->
+  <section class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-icon stat-icon-blue">▦</div>
+      <div>
+        <p>Produits affichés</p>
+        <h2>{{ produitsFiltres.length }}</h2>
+        <span>Selon les filtres actifs</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon stat-icon-purple">◇</div>
+      <div>
+        <p>Catégories disponibles</p>
+        <h2>{{ nombreCategories }}</h2>
+        <span>Dans cet aperçu</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon stat-icon-green">↗</div>
+      <div>
+        <p>Produits performants</p>
+        <h2>{{ nombrePerformants }}</h2>
+        <span>Classification de démonstration</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Catégories -->
+  <section class="section-block">
+    <div class="section-heading">
+      <div>
+        <h2>Explorer par catégorie</h2>
+        <p>Choisissez une catégorie pour découvrir ses produits.</p>
+      </div>
+
+      <button
+        type="button"
+        class="text-button"
+        (click)="afficherTousLesProduits()">
+        Voir tous les produits
+        <span>→</span>
+      </button>
+    </div>
+
+    <div class="category-grid">
+      <button
+        type="button"
+        class="category-card"
+        *ngFor="let categorie of categories"
+        [class.category-active]="categorieSelectionnee === categorie.nom"
+        (click)="choisirCategorie(categorie.nom)">
+
+        <div class="category-art" [ngClass]="'art-' + categorie.couleur">
+          <span class="category-emoji">{{ categorie.icone }}</span>
+          <span class="category-count">
+            {{ getNombreProduits(categorie.nom) }}
+          </span>
+        </div>
+
+        <div class="category-info">
+          <h3>{{ categorie.nom }}</h3>
+          <p>{{ categorie.description }}</p>
+          <span class="category-link">Explorer <span>→</span></span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="section-block product-section">
+    <div class="section-heading product-heading">
+      <div>
+        <h2>
+          {{ categorieSelectionnee === 'Toutes'
+              ? 'Tous les produits'
+              : categorieSelectionnee }}
+        </h2>
+        <p>
+          {{ produitsFiltres.length }} produit(s) correspondant à votre sélection
+        </p>
+      </div>
+    </div>
+
+    <!-- Recherche et filtres -->
+    <div class="filter-bar">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        <input
+          type="text"
+          [(ngModel)]="recherche"
+          placeholder="Rechercher un produit, une catégorie, une marque..."
+          aria-label="Rechercher un produit">
+      </label>
+
+      <select
+        [(ngModel)]="categorieSelectionnee"
+        aria-label="Filtrer par catégorie">
+        <option value="Toutes">Toutes les catégories</option>
+        <option *ngFor="let categorie of categories" [value]="categorie.nom">
+          {{ categorie.nom }}
+        </option>
+      </select>
+
+      <select
+        [(ngModel)]="performanceSelectionnee"
+        aria-label="Filtrer par performance">
+        <option value="Toutes">Toutes les performances</option>
+        <option value="Performant">Performant</option>
+        <option value="Moyen">Moyen</option>
+        <option value="Faible">Faible</option>
+      </select>
+    </div>
+
+<div *ngIf="chargement" class="catalogue-message">
+  Chargement des produits...
+</div>
+
+<div *ngIf="!chargement && erreur" class="catalogue-message erreur">
+  {{ erreur }}
+  <button type="button" (click)="ngOnInit()">Réessayer</button>
+</div>
+
+<div *ngIf="!chargement && !erreur && produitsFiltres.length === 0"
+     class="catalogue-message">
+  Aucun produit trouvé.
+</div>
+
+    <!-- Cartes produits -->
+    <div
+  class="product-grid"
+  *ngIf="!chargement && !erreur && produitsFiltres.length > 0">
+      <article class="product-card" *ngFor="let produit of produitsFiltres">
+
+        <button
+          type="button"
+          class="product-image-button"
+          (click)="ouvrirProduit(produit)"
+          [attr.aria-label]="'Voir les détails de ' + produit.nom">
+
+          <div class="product-image">
+            <img
+              [src]="produit.image"
+              [alt]="produit.nom"
+              loading="lazy"
+              (error)="imageIndisponible($event)">
+
+            <span class="performance-badge"
+              [ngClass]="{
+                'performance-high': produit.performance === 'Performant',
+                'performance-medium': produit.performance === 'Moyen',
+                'performance-low': produit.performance === 'Faible'
+              }">
+              {{ produit.performance }}
+            </span>
+
+            <span class="image-view">
+              Voir le produit ↗
+            </span>
+          </div>
+        </button>
+
+        <div class="product-content">
+          <div class="product-category">{{ produit.categorie }}</div>
+          <h3>{{ produit.nom }}</h3>
+          <p class="product-brand">{{ produit.marque }}</p>
+
+          <div class="product-price">
+            {{ produit.prix | number:'1.3-3':'fr-FR' }}
+            <span>TND</span>
+          </div>
+
+          <div class="product-metrics">
+            <div>
+              <span>Quantité vendue</span>
+              <strong>{{ produit.quantiteVendue }}</strong>
+            </div>
+            <div>
+              <span>CA estimé</span>
+              <strong>
+                {{ produit.chiffreAffaires | number:'1.2-2':'fr-FR' }}
+                <small>TND</small>
+              </strong>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="details-button"
+            (click)="ouvrirProduit(produit)">
+            Découvrir le produit
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #aucunProduit>
+      <div class="empty-state">
+        <div class="empty-icon">⌕</div>
+        <h3>Aucun produit trouvé</h3>
+        <p>Essayez une autre recherche ou modifiez vos filtres.</p>
+        <button type="button" class="reset-button"
+          (click)="afficherTousLesProduits()">
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- Fenêtre de détails -->
+  <div
+    class="modal-backdrop"
+    *ngIf="produitSelectionne as produit"
+    (click)="fermerDetails()">
+
+    <section
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-modal-title"
+      (click)="$event.stopPropagation()">
+
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Fermer"
+        (click)="fermerDetails()">
+        ×
+      </button>
+
+      <div class="modal-image">
+        <img
+          [src]="produit.image"
+          [alt]="produit.nom"
+          (error)="imageIndisponible($event)">
+      </div>
+
+      <div class="modal-content">
+        <span class="product-category">{{ produit.categorie }}</span>
+        <h2 id="product-modal-title">{{ produit.nom }}</h2>
+
+        <span class="performance-badge modal-performance"
+          [ngClass]="{
+            'performance-high': produit.performance === 'Performant',
+            'performance-medium': produit.performance === 'Moyen',
+            'performance-low': produit.performance === 'Faible'
+          }">
+          {{ produit.performance }}
+        </span>
+
+        <p class="modal-description">{{ produit.description }}</p>
+
+        <div class="modal-price">
+          {{ produit.prix | number:'1.3-3':'fr-FR' }} TND
+        </div>
+
+        <p class="modal-description" *ngIf="produit.devise === 'EUR' && produit.prixOrigine">
+          Prix d’origine : {{ produit.prixOrigine | number:'1.2-2':'fr-FR' }} EUR
+          · taux du jour : 1 EUR = {{ produit.tauxChange | number:'1.3-3':'fr-FR' }} TND
+          <ng-container *ngIf="produit.tauxSource === 'live' && produit.tauxMaj">
+            (mis à jour le {{ produit.tauxMaj }})
+          </ng-container>
+          <ng-container *ngIf="produit.tauxSource !== 'live'">
+            (taux de repli, service de change indisponible)
+          </ng-container>
+        </p>
+
+        <div class="modal-stats">
+          <div>
+            <span>Quantité vendue</span>
+            <strong>{{ produit.quantiteVendue }}</strong>
+          </div>
+          <div>
+            <span>Chiffre d'affaires estimé</span>
+            <strong>
+              {{ produit.chiffreAffaires | number:'1.2-2':'fr-FR' }} TND
+            </strong>
+          </div>
+        </div>
+
+       
+        <button
+          type="button"
+          class="analytics-button"
+          (click)="ouvrirAnalyse()">
+          <span>Consulter l'analyse Power BI</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+</div>

@@ -1,0 +1,96 @@
+
+<div class="detail-page">
+  <a routerLink="/carte-magasins" class="back-link">
+    ← Retour à la carte des magasins
+  </a>
+
+  <h1>Détails magasin : {{ magasin }}</h1>
+
+  <div class="question-action" *ngIf="canAskQuestion">
+    <button
+      type="button"
+      class="ask-question-btn"
+      (click)="openQuestionForm()">
+      <span aria-hidden="true">✉</span>
+      Poser une question au responsable
+    </button>
+  </div>
+
+  <p class="success-message" *ngIf="successMessage" role="status">
+    {{ successMessage }}
+  </p>
+
+  <section
+    class="question-form"
+    *ngIf="showQuestionForm"
+    aria-label="Question au responsable du magasin">
+
+    <h2>Poser une question</h2>
+
+    <div *ngIf="isLoadingManager" class="form-message">
+      Recherche du responsable du magasin...
+    </div>
+
+    <div *ngIf="manager && !isLoadingManager" class="manager-info">
+      <span class="field-label">Destinataire</span>
+      <strong>{{ manager.full_name }}</strong>
+      <span class="manager-role">Responsable de {{ magasin }}</span>
+    </div>
+
+    <form
+      *ngIf="manager && !isLoadingManager"
+      (ngSubmit)="sendQuestion()">
+
+      <label for="storeQuestion">Votre question</label>
+
+      <textarea
+        id="storeQuestion"
+        name="question"
+        [(ngModel)]="question"
+        placeholder="Écrivez votre question concernant ce magasin..."
+        rows="5"
+        maxlength="2000"
+        required>
+      </textarea>
+
+      <div class="character-count">
+        {{ question.length }} / 2000 caractères
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeQuestionForm()"
+          [disabled]="isSending">
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          class="send-btn"
+          [disabled]="isSending || !question.trim()">
+          {{ isSending ? 'Envoi en cours...' : 'Envoyer la question' }}
+        </button>
+      </div>
+    </form>
+
+    <p class="error-message" *ngIf="errorMessage" role="alert">
+      {{ errorMessage }}
+    </p>
+
+    <button
+      *ngIf="!isLoadingManager && !manager"
+      type="button"
+      class="cancel-btn"
+      (click)="closeQuestionForm()">
+      Fermer
+    </button>
+  </section>
+
+  <iframe
+    [src]="reportUrl"
+    title="Tableau de bord du magasin sélectionné"
+    allowfullscreen>
+  </iframe>
+</div>

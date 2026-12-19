@@ -1,0 +1,396 @@
+
+/* Main page */
+.sales-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* Page heading */
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.page-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.report-badge {
+  padding: 9px 13px;
+  border: 1px solid #dce5f3;
+  border-radius: 8px;
+  background: #fff;
+  color: #38558c;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Report container */
+.report-card {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e4eaf2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 24px rgb(22 40 70 / 5%);
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e9edf4;
+}
+
+.report-header h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.report-header p {
+  margin: 5px 0 0;
+  color: #778398;
+  font-size: 12px;
+}
+
+.live-indicator {
+  color: #16845b;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Larger Power BI dashboard */
+.report-frame {
+  width: 100%;
+  height: calc(100vh - 150px);
+  min-height: 700px;
+  background: #f8fafc;
+}
+
+.report-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .page-heading,
+  .report-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-heading h2 {
+    font-size: 23px;
+  }
+
+  .report-frame {
+    height: 75vh;
+    min-height: 600px;
+  }
+}
+
+/* Contextual question toolbar */
+.question-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border: 1px solid #e1e8f3;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.question-toolbar-text h3,
+.question-form-heading h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.question-toolbar-text p,
+.form-description {
+  margin: 6px 0 0;
+  color: #778398;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.question-toggle,
+.send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #3157a4;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.question-toggle:hover,
+.send-button:hover:not(:disabled) {
+  background: #244581;
+}
+
+.question-toggle:focus-visible,
+.send-button:focus-visible,
+.cancel-button:focus-visible,
+.close-form:focus-visible {
+  outline: 3px solid #93b4f5;
+  outline-offset: 2px;
+}
+
+/* Question form */
+.question-form-card {
+  margin-bottom: 18px;
+  padding: 22px;
+  border: 1px solid #dce5f3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 24px rgb(22 40 70 / 5%);
+}
+
+.question-form-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.question-form-heading .eyebrow {
+  margin-bottom: 7px;
+  color: #3157a4;
+}
+
+.close-form {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e1e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.close-form:hover {
+  background: #f1f5f9;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d8e0eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #6489d4;
+  box-shadow: 0 0 0 3px rgb(49 87 164 / 10%);
+}
+
+.form-field input:disabled,
+.form-field select:disabled,
+.form-field textarea:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+.form-field textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.field-hint {
+  color: #8490a3;
+  font-size: 11px;
+}
+
+.context-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #e5ebf4;
+  border-radius: 8px;
+  background: #f8faff;
+}
+
+.context-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: #e7eefc;
+  color: #3157a4;
+  font-size: 16px;
+}
+
+.context-preview strong {
+  color: #344054;
+  font-size: 12px;
+}
+
+.context-preview p {
+  margin: 5px 0 0;
+  color: #69778d;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.form-error {
+  margin: 14px 0 0;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.success-message {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #b7e4cf;
+  border-radius: 8px;
+  background: #f0faf5;
+  color: #16734a;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-button {
+  padding: 10px 15px;
+  border: 1px solid #d8e0eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #475467;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.send-button:disabled,
+.cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive form */
+@media (max-width: 768px) {
+  .question-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .question-form-card {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-field.full-width {
+    grid-column: auto;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .question-toggle,
+  .send-button,
+  .cancel-button {
+    min-height: 40px;
+  }
+}

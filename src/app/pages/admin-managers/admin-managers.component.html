@@ -1,0 +1,78 @@
+
+<div class="manager-page">
+  <div class="page-header">
+    <h1>Gestion des managers</h1>
+    <p>Créez un compte manager et attribuez-lui un magasin.</p>
+  </div>
+
+  <div class="manager-card">
+    <h2>Nouveau manager</h2>
+
+    <form (ngSubmit)="createManager()" #managerForm="ngForm">
+      <div class="form-group">
+        <label for="fullName">Nom complet</label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          [(ngModel)]="manager.fullName"
+          placeholder="Nom et prénom"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="manager.email"
+          placeholder="manager@exemple.com"
+          required
+          email
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe temporaire</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="manager.password"
+          placeholder="12 caractères minimum"
+          minlength="12"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="storeId">Magasin attribué</label>
+        <select
+          id="storeId"
+          name="storeId"
+          [(ngModel)]="manager.storeId"
+          required
+        >
+          <option value="" disabled>Choisir un magasin</option>
+          <option *ngFor="let store of stores" [value]="store.id">
+            {{ store.name }}
+          </option>
+        </select>
+      </div>
+
+      <div *ngIf="successMessage" class="message success">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="message error">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loading || managerForm.invalid">
+        {{ loading ? 'Création en cours...' : 'Créer le manager' }}
+      </button>
+    </form>
+  </div>
+</div>

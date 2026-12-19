@@ -1,0 +1,321 @@
+
+<aside class="sidebar">
+  <!-- Company branding -->
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="/BeeCoders_logo.png" alt="Bee Coders" />
+    </div>
+
+    <div class="brand-text">
+      <div class="company-name">Bee Coders</div>
+      <p>INTELLIGENCE COMMERCIALE</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-label">ESPACE DE TRAVAIL</div>
+
+  <nav class="navigation" aria-label="Navigation principale">
+
+    <!-- Overview: available to all roles -->
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      *ngIf="(auth.user$ | async)?.role !== 'admin'">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Vue d'ensemble</span>
+    </a>
+
+    <!-- Sales analytics -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/ventes"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3v18h18"/>
+          <path d="m7 14 4-4 4 3 6-7"/>
+          <path d="M16 6h5v5"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Analyse des ventes</span>
+    </a>
+
+    <!-- Customer analytics -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/clients"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5"/>
+          <path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/>
+          <path d="M16 4.8a3.5 3.5 0 0 1 0 6.8"/>
+          <path d="M18 14a5 5 0 0 1 3.5 4.8V20"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Analyse des clients</span>
+    </a>
+
+    <!-- Product analytics -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/produits"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+          <path d="m3 12 9 5 9-5"/>
+          <path d="m3 16 9 5 9-5"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Analyse des produits</span>
+    </a>
+
+    <!-- Product opportunities: Director only -->
+    <a
+      *ngIf="(auth.user$ | async)?.role === 'director'"
+      routerLink="/admin/product-opportunities"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18h6"/>
+          <path d="M10 22h4"/>
+          <path d="M8.5 14.5a7 7 0 1 1 7 0c-.9.6-1.5 1.5-1.5 2.5h-4c0-1-.6-1.9-1.5-2.5Z"/>
+          <path d="M12 4v2"/>
+          <path d="m5.6 7 1.4 1"/>
+          <path d="m18.4 7-1.4 1"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Opportunités produits</span>
+    </a>
+
+    <!-- Visual catalogue -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/catalogue-visuel"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="m21 15-5-5L5 21"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Catalogue visuel</span>
+    </a>
+
+    <!-- Store analytics -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/magasins"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10h18"/>
+          <path d="m4 10 1.5-6h13L20 10"/>
+          <path d="M5 10v10h14V10"/>
+          <path d="M9 20v-6h6v6"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Analyse des magasins</span>
+    </a>
+
+    <!-- Forecasts -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/previsions"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3v18h18"/>
+          <path d="M7 15l4-5 4 3 5-7"/>
+          <path d="M15 6h5v5"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Prévisions des ventes</span>
+    </a>
+
+    <!-- Store map: hidden only for Managers -->
+    <a
+      *ngIf="
+        (auth.user$ | async)?.role !== 'manager' &&
+        (auth.user$ | async)?.role !== 'admin'
+      "
+      routerLink="/carte-magasins"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Carte des magasins</span>
+    </a>
+
+    <!-- Client contact -->
+    <a
+      *ngIf="(auth.user$ | async)?.role !== 'admin'"
+      routerLink="/contact-clients"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m4 7 8 6 8-6"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Contact clients</span>
+    </a>
+
+    <!-- Admin: manager management -->
+    <a
+      *ngIf="(auth.user$ | async)?.role === 'admin'"
+      routerLink="/admin/managers"
+      routerLinkActive="active">
+
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5"/>
+          <path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/>
+          <path d="M19 8v6"/>
+          <path d="M16 11h6"/>
+        </svg>
+      </span>
+
+      <span class="nav-text">Gestion des managers</span>
+    </a>
+
+    
+<!-- Admin: activity history -->
+<a
+  *ngIf="(auth.user$ | async)?.role === 'admin'"
+  routerLink="/admin/activity-logs"
+  routerLinkActive="active">
+
+  <span class="nav-icon">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+      <path d="M5 3 3 5"/>
+      <path d="m19 3 2 2"/>
+    </svg>
+  </span>
+
+  <span class="nav-text">Historique des activités</span>
+</a>
+
+
+    <!-- Collaboration -->
+    <div class="nav-label collaboration-label">
+      COLLABORATION
+    </div>
+
+    <!-- Messaging: Admin, Manager, Director -->
+    <a
+      routerLink="/messagerie"
+      routerLinkActive="messaging-active"
+      class="messaging-link"
+      *ngIf="
+        (auth.user$ | async)?.role === 'admin' ||
+        (auth.user$ | async)?.role === 'manager' ||
+        (auth.user$ | async)?.role === 'director'
+      ">
+
+      <span class="messaging-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+            8.5 8.5 0 0 1-7.6 4.7
+            8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+            a8.4 8.4 0 0 1-.9-3.8
+            8.5 8.5 0 0 1 4.7-7.6
+            8.4 8.4 0 0 1 3.8-.9h.5
+            a8.5 8.5 0 0 1 8 8v.5Z"/>
+          <path d="M8 12h.01M12 12h.01M16 12h.01"/>
+        </svg>
+      </span>
+
+      <span class="messaging-copy">
+        <span class="messaging-title">Messagerie</span>
+        <span class="messaging-subtitle">Équipe & discussions</span>
+      </span>
+
+      <span
+        class="messaging-badge"
+        *ngIf="unreadMessageCount > 0">
+        {{ unreadMessageCount > 99 ? '99+' : unreadMessageCount }}
+      </span>
+    </a>
+
+  </nav>
+
+  <!-- Signed-in account -->
+  <div class="sidebar-footer">
+    <div class="account-avatar" aria-hidden="true">
+      {{ ((auth.user$ | async)?.fullName || 'U').charAt(0).toUpperCase() }}
+    </div>
+
+    <div class="user-details">
+      <strong>{{ (auth.user$ | async)?.fullName || 'Utilisateur' }}</strong>
+      <p>{{ (auth.user$ | async)?.email || '' }}</p>
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="logout()">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 17l5-5-5-5"/>
+          <path d="M15 12H3"/>
+          <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+        </svg>
+
+        <span>Se déconnecter</span>
+      </button>
+    </div>
+  </div>
+</aside>

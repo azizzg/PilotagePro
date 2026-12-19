@@ -1,0 +1,108 @@
+
+<div class="activity-page">
+  <header class="page-header">
+    <div>
+      <h1>Historique des activités</h1>
+      <p>Consultez les connexions et les activités des utilisateurs.</p>
+    </div>
+
+    <button
+      class="refresh-button"
+      type="button"
+      (click)="loadLogs()"
+      [disabled]="loading">
+      ↻ Actualiser
+    </button>
+  </header>
+
+  <div class="stats-card">
+    <div class="stats-icon">◷</div>
+    <div>
+      <span>Total des activités enregistrées</span>
+      <strong>{{ total }}</strong>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input
+      type="search"
+      [(ngModel)]="searchTerm"
+      placeholder="Rechercher par e-mail, rôle, action ou IP..."
+      aria-label="Rechercher dans les activités">
+
+    <span class="result-count">
+      {{ filteredLogs.length }} résultat(s) affiché(s)
+    </span>
+  </div>
+
+  <div *ngIf="loading" class="status-message">
+    Chargement des activités...
+  </div>
+
+  <div *ngIf="!loading && errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+    <button type="button" (click)="loadLogs()">Réessayer</button>
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && filteredLogs.length === 0"
+    class="status-message">
+    Aucune activité trouvée.
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && filteredLogs.length > 0"
+    class="table-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date et heure</th>
+          <th>Utilisateur</th>
+          <th>Rôle</th>
+          <th>Action</th>
+          <th>Détails</th>
+          <th>Adresse IP</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let log of filteredLogs; trackBy: trackById">
+          <td class="date-cell">
+            {{ log.createdAt | date:'dd/MM/yyyy HH:mm:ss' }}
+          </td>
+
+          <td class="email-cell">
+            {{ log.email || 'Utilisateur inconnu' }}
+          </td>
+
+          <td>
+            <span class="role-badge">
+              {{ log.role || '—' }}
+            </span>
+          </td>
+
+          <td>
+            <span
+              class="action-badge"
+              [ngClass]="{
+                'success': log.action === 'LOGIN_SUCCESS',
+                'failure': log.action === 'LOGIN_FAILED',
+                'logout': log.action === 'LOGOUT',
+                'registration': log.action === 'REGISTER'
+              }">
+              {{ getActionLabel(log.action) }}
+            </span>
+          </td>
+
+          <td>{{ log.details || '—' }}</td>
+          <td>{{ log.ipAddress || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="page-note">
+    Les activités les plus récentes apparaissent en premier.
+  </p>
+</div>

@@ -1,0 +1,53 @@
+
+<button
+  class="chat-launcher"
+  (click)="isOpen = !isOpen"
+  [attr.aria-label]="isOpen ? 'Fermer le chatbot' : 'Ouvrir le chatbot'">
+  {{ isOpen ? '✕' : '💬' }}
+</button>
+
+<section class="chat-window" *ngIf="isOpen">
+  <header class="chat-header">
+    <div>
+      <h3>Bee Coders Assistant</h3>
+      <span><i></i> Assistant commercial</span>
+    </div>
+    <button class="close-button" (click)="isOpen = false">✕</button>
+  </header>
+
+  <div class="chat-messages">
+    <div
+      *ngFor="let item of messages"
+      class="message-row"
+      [class.user-row]="item.role === 'user'">
+
+      <div class="message-bubble" [class.user-bubble]="item.role === 'user'">
+        {{ item.text }}
+      </div>
+    </div>
+
+    <div class="message-row" *ngIf="isLoading">
+      <div class="message-bubble typing">
+        Recherche des données...
+      </div>
+    </div>
+  </div>
+
+  <form class="chat-input" (ngSubmit)="sendMessage()">
+    <input
+      type="text"
+      name="message"
+      [(ngModel)]="message"
+      placeholder="Posez votre question..."
+      autocomplete="off"
+      [disabled]="isLoading"
+      maxlength="500"
+      required />
+
+    <button type="submit" [disabled]="isLoading || !message.trim()">
+      ➤
+    </button>
+  </form>
+
+  <p class="chat-footer">Bee Coders · Analyse des données de vente</p>
+</section>

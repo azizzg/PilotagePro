@@ -1,0 +1,421 @@
+
+<div class="opportunities-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">STRATÉGIE COMMERCIALE</span>
+      <h1>Opportunités Produits</h1>
+      <p>
+        Identifiez de nouvelles idées de produits et préparez
+        leur évaluation avant leur intégration au catalogue.
+      </p>
+    </div>
+
+    <button class="primary-button" type="button" (click)="openForm()">
+      <span class="plus">+</span>
+      Nouvelle opportunité
+    </button>
+  </header>
+
+  <div class="alert success" *ngIf="successMessage">
+    {{ successMessage }}
+    <button type="button" (click)="successMessage = ''" aria-label="Fermer">×</button>
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">
+    {{ errorMessage }}
+    <button type="button" (click)="errorMessage = ''" aria-label="Fermer">×</button>
+  </div>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-icon total-icon">◎</div>
+      <div>
+        <span class="stat-label">Total des opportunités</span>
+        <strong>{{ candidates.length }}</strong>
+        <small>Idées enregistrées</small>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon pending-icon">◷</div>
+      <div>
+        <span class="stat-label">En attente</span>
+        <strong>{{ pendingCount }}</strong>
+        <small>À examiner</small>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon review-icon">⌕</div>
+      <div>
+        <span class="stat-label">À approfondir</span>
+        <strong>{{ reviewCount }}</strong>
+        <small>Analyse complémentaire</small>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon approved-icon">✓</div>
+      <div>
+        <span class="stat-label">Approuvées</span>
+        <strong>{{ approvedCount }}</strong>
+        <small>Prêtes pour la prochaine étape</small>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-card" *ngIf="showForm">
+    <div class="section-heading">
+      <div>
+        <h2>Ajouter une opportunité</h2>
+        <p>Ajoutez les informations disponibles sur le produit envisagé.</p>
+      </div>
+      <button
+        class="close-button"
+        type="button"
+        (click)="cancelForm()"
+        aria-label="Fermer le formulaire">
+        ×
+      </button>
+    </div>
+
+    <form #candidateForm="ngForm" (ngSubmit)="submitCandidate()">
+      <div class="form-grid">
+        <div class="field">
+          <label for="product_name">Nom du produit *</label>
+          <input
+            id="product_name"
+            name="product_name"
+            [(ngModel)]="form.product_name"
+            required
+            maxlength="255"
+            placeholder="Ex. Casque audio à réduction de bruit">
+        </div>
+
+        <div class="field">
+          <label for="brand">Marque</label>
+          <input
+            id="brand"
+            name="brand"
+            [(ngModel)]="form.brand"
+            maxlength="150"
+            placeholder="Nom de la marque">
+        </div>
+
+        <div class="field">
+          <label for="category">Catégorie</label>
+          <select
+            id="category"
+            name="category"
+            [(ngModel)]="form.category">
+            <option value="">Choisir une catégorie</option>
+            <option value="Électronique">Électronique</option>
+            <option value="Informatique">Informatique</option>
+            <option value="Jeux vidéo">Jeux vidéo</option>
+            <option value="Accessoires">Accessoires</option>
+            <option value="Maison">Maison</option>
+            <option value="Mode">Mode</option>
+            <option value="Sport">Sport</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="estimated_price">Prix estimé</label>
+          <div class="price-input">
+            <input
+              id="estimated_price"
+              name="estimated_price"
+              type="number"
+              [(ngModel)]="form.estimated_price"
+              min="0"
+              step="0.01"
+              placeholder="0.00">
+            <select
+              name="currency"
+              aria-label="Devise"
+              [(ngModel)]="form.currency">
+              <option value="EUR">EUR</option>
+              <option value="TND">TND</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+          <small>Prix indicatif, à confirmer auprès du fournisseur.</small>
+        </div>
+
+        <div class="field full-width">
+          <label for="description">Description du produit</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="form.description"
+            rows="3"
+            placeholder="Caractéristiques, public cible, avantages..."></textarea>
+        </div>
+
+        <div class="field full-width">
+          <label for="source_url">Lien de la source</label>
+          <input
+            id="source_url"
+            name="source_url"
+            type="url"
+            [(ngModel)]="form.source_url"
+            maxlength="1000"
+            placeholder="https://...">
+        </div>
+
+        <div class="field full-width">
+          <label for="market_evidence">Justification de l'opportunité</label>
+          <textarea
+            id="market_evidence"
+            name="market_evidence"
+            [(ngModel)]="form.market_evidence"
+            rows="3"
+            placeholder="Tendance observée, demande potentielle, source de l'information..."></textarea>
+          <small>
+            Indiquez les éléments disponibles pour justifier l'intérêt
+            commercial. Évitez de présenter une hypothèse comme un fait vérifié.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          class="secondary-button"
+          type="button"
+          (click)="cancelForm()">
+          Annuler
+        </button>
+        <button
+          class="primary-button"
+          type="submit"
+          [disabled]="saving || candidateForm.invalid">
+          {{ saving ? 'Enregistrement...' : 'Enregistrer l’opportunité' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="content-card">
+    <div class="section-heading">
+      <div>
+        <h2>Produits proposés</h2>
+        <p>Consultez les idées enregistrées et leur statut actuel.</p>
+      </div>
+      <button
+        class="secondary-button refresh-button"
+        type="button"
+        (click)="loadCandidates()"
+        [disabled]="loading">
+        ↻ Actualiser
+      </button>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          name="searchTerm"
+          [(ngModel)]="searchTerm"
+          placeholder="Rechercher un produit, une marque...">
+      </div>
+
+      <select
+        class="status-filter"
+        name="statusFilter"
+        [(ngModel)]="statusFilter"
+        aria-label="Filtrer par statut">
+        <option value="All">Tous les statuts</option>
+        <option value="Pending">En attente</option>
+        <option value="Review">À approfondir</option>
+        <option value="Approved">Approuvées</option>
+        <option value="Rejected">Rejetées</option>
+      </select>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      Chargement des opportunités...
+    </div>
+
+    <div class="empty-state"
+         *ngIf="!loading && filteredCandidates.length === 0">
+      <div class="empty-icon">◇</div>
+      <h3>Aucune opportunité trouvée</h3>
+      <p>
+        {{ candidates.length === 0
+          ? 'Commencez par enregistrer une idée de produit qui ne figure pas encore dans votre catalogue.'
+          : 'Essayez de modifier votre recherche ou votre filtre.' }}
+      </p>
+      <button
+        *ngIf="candidates.length === 0"
+        class="primary-button"
+        type="button"
+        (click)="openForm()">
+        Ajouter un produit
+      </button>
+    </div>
+
+    
+<div class="product-grid"
+     *ngIf="!loading && filteredCandidates.length > 0">
+
+  <article class="product-card"
+           *ngFor="let candidate of filteredCandidates">
+
+    <!-- Product image -->
+    <div class="product-image">
+      <img
+        *ngIf="candidate.image_url; else productPlaceholder"
+        [src]="candidate.image_url"
+        [alt]="candidate.product_name"
+        loading="lazy">
+
+      <ng-template #productPlaceholder>
+        <div class="image-placeholder">
+          <span>◇</span>
+          <small>Image non disponible</small>
+        </div>
+      </ng-template>
+
+      <span class="status"
+            [ngClass]="candidate.status.toLowerCase()">
+        {{
+          candidate.status === 'Pending' ? 'En attente' :
+          candidate.status === 'Review' ? 'À approfondir' :
+          candidate.status === 'Approved' ? 'Approuvée' :
+          'Rejetée'
+        }}
+      </span>
+    </div>
+
+    <!-- Product details -->
+    <div class="product-card-body">
+
+      <div class="product-category">
+        {{ candidate.category || 'Catégorie non précisée' }}
+      </div>
+
+      <h3>{{ candidate.product_name }}</h3>
+
+      <p class="product-brand">
+        {{ candidate.brand || 'Marque non précisée' }}
+      </p>
+
+      <div class="product-price">
+        <span>Prix de référence</span>
+        <strong>
+          {{
+            candidate.estimated_price === null
+              ? 'Non disponible'
+              : (candidate.estimated_price | number:'1.2-2')
+                + ' ' + candidate.currency
+          }}
+        </strong>
+      </div>
+
+      <div class="product-price" *ngIf="candidate.estimated_price_tnd">
+        <span>Équivalent en dinars</span>
+        <strong>
+          {{ candidate.estimated_price_tnd | number:'1.2-2' }} TND
+        </strong>
+      </div>
+      <small class="tnd-rate-note" *ngIf="candidate.estimated_price_tnd">
+        Taux du jour : 1 {{ candidate.currency }} = {{ candidate.tnd_rate | number:'1.3-3' }} TND
+        <ng-container *ngIf="candidate.tnd_rate_source === 'live' && candidate.tnd_rate_updated">
+          (mis à jour le {{ candidate.tnd_rate_updated }})
+        </ng-container>
+        <ng-container *ngIf="candidate.tnd_rate_source !== 'live'">
+          (taux de repli)
+        </ng-container>
+      </small>
+
+      <div class="opportunity-score">
+        <div class="score-heading">
+          <span>Score d'opportunité</span>
+          <strong>
+            {{ candidate.opportunity_score | number:'1.2-2' }}/100
+          </strong>
+        </div>
+
+        <div class="score-track">
+          <div class="score-fill"
+               [style.width.%]="
+                 candidate.opportunity_score < 0 ? 0 :
+                 candidate.opportunity_score > 100 ? 100 :
+                 candidate.opportunity_score
+               ">
+          </div>
+        </div>
+      </div>
+
+      <p class="product-evidence"
+         *ngIf="candidate.market_evidence">
+        {{ candidate.market_evidence }}
+      </p>
+
+      
+<div class="product-card-footer">
+  <span>
+    Ajouté le {{ candidate.created_at | date:'dd/MM/yyyy' }}
+  </span>
+
+  <a
+    *ngIf="candidate.source_url"
+    [href]="candidate.source_url"
+    target="_blank"
+    rel="noopener noreferrer">
+    Voir la source ↗
+  </a>
+</div>
+
+<div
+  class="product-actions"
+  *ngIf="candidate.status === 'Pending' ||
+         candidate.status === 'Review'">
+
+  <button
+    *ngIf="candidate.status === 'Pending'"
+    type="button"
+    class="review-button"
+    [disabled]="updatingCandidateId !== null"
+    (click)="updateCandidateStatus(candidate, 'Review')">
+    {{
+      updatingCandidateId === candidate.candidate_id
+        ? 'Mise à jour...'
+        : 'Approfondir'
+    }}
+  </button>
+
+  <button
+    type="button"
+    class="approve-button"
+    [disabled]="updatingCandidateId !== null"
+    (click)="updateCandidateStatus(candidate, 'Approved')">
+    {{
+      updatingCandidateId === candidate.candidate_id
+        ? 'Mise à jour...'
+        : '✓ Approuver'
+    }}
+  </button>
+</div>
+
+
+    </div>
+  </article>
+
+</div>
+
+
+
+    <div class="table-footer" *ngIf="!loading && filteredCandidates.length > 0">
+      {{ filteredCandidates.length }}
+      opportunité(s) affichée(s)
+    </div>
+  </section>
+
+  <p class="page-note">
+    Les opportunités enregistrées sont des propositions à évaluer.
+    Un score nul signifie que le mécanisme de notation n'a pas encore été implémenté.
+  </p>
+</div>

@@ -1,0 +1,29 @@
+
+<div class="page">
+  <h1>Carte des magasins</h1>
+  <p class="subtitle">
+    Sélectionnez un magasin pour consulter ses informations et son tableau de bord.
+  </p>
+
+  <div class="content">
+    <div id="carte-magasins"></div>
+
+    <aside class="store-card" *ngIf="magasinSelectionne; else aide">
+      <h2>{{ magasinSelectionne.nom }}</h2>
+      <p><strong>Ville :</strong> {{ magasinSelectionne.ville }}</p>
+      <p><strong>Responsable :</strong> {{ magasinSelectionne.responsable }}</p>
+      <p><strong>Date d'ouverture :</strong> {{ magasinSelectionne.dateOuverture }}</p>
+
+      <button (click)="voirDetails()">
+        Voir le tableau de bord
+      </button>
+    </aside>
+
+    <ng-template #aide>
+      <aside class="store-card empty">
+        <h2>Choisir un magasin</h2>
+        <p>Cliquez sur un marqueur de la carte pour afficher ses informations.</p>
+      </aside>
+    </ng-template>
+  </div>
+</div>

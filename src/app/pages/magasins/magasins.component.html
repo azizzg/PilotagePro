@@ -1,0 +1,49 @@
+
+<section class="sales-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">ANALYSE COMMERCIALE</p>
+      <h2>Analyse des magasins</h2>
+      <p class="description">
+        Comparez les performances commerciales, le chiffre d'affaires
+        et les volumes de vente de vos différents magasins.
+      </p>
+    </div>
+
+    <span class="report-badge">Rapport Power BI</span>
+  </div>
+
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <h3>Tableau de bord des magasins</h3>
+        <p>
+          Analysez les résultats et comparez les performances par magasin.
+        </p>
+      </div>
+
+      <span class="live-indicator">● Rapport intégré</span>
+    </div>
+
+    <div class="report-frame">
+      
+<p *ngIf="errorMessage" class="error-message">
+  {{ errorMessage }}
+</p>
+
+<p *ngIf="!reportUrl && !errorMessage">
+  Chargement du rapport...
+</p>
+
+<div class="report-frame" *ngIf="reportUrl">
+  <iframe
+    [src]="reportUrl"
+    title="Tableau de bord Power BI — Analyse des magasins"
+    frameborder="0"
+    allowfullscreen="true">
+  </iframe>
+</div>
+
+    </div>
+  </div>
+</section>

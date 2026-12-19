@@ -1,0 +1,231 @@
+
+<div class="messaging-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">ESPACE DE TRAVAIL</span>
+      <h1>Messagerie</h1>
+      <p>Échangez directement avec les administrateurs et les responsables de magasins.</p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadConversations()"
+      [disabled]="loadingConversations">
+      ↻ Actualiser
+    </button>
+  </header>
+
+  <div class="notice error-notice" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+    <button type="button" (click)="errorMessage = ''" aria-label="Fermer">×</button>
+  </div>
+
+  <div class="messaging-layout">
+    <aside class="conversation-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Conversations</h2>
+          <span>{{ conversations.length }} discussion(s)</span>
+        </div>
+      </div>
+
+      <form class="new-conversation" (ngSubmit)="startConversation()">
+        <label for="contact-select">Nouvelle conversation</label>
+
+        <select
+          id="contact-select"
+          name="contact"
+          [(ngModel)]="selectedContactId"
+          required>
+          <option [ngValue]="null">Choisir un contact...</option>
+          <option
+            *ngFor="let contact of contacts"
+            [ngValue]="contact.id">
+            {{ contact.full_name }}
+            ({{ contact.role === 'admin' ? 'Admin' : 'Manager' }})
+          </option>
+        </select>
+
+        <button
+          type="submit"
+          class="new-chat-button"
+          [disabled]="selectedContactId === null || creatingConversation">
+          {{ creatingConversation ? 'Ouverture...' : '+ Démarrer' }}
+        </button>
+      </form>
+
+      <div class="list-status" *ngIf="loadingConversations">
+        Chargement des conversations...
+      </div>
+
+      <div
+        class="empty-list"
+        *ngIf="!loadingConversations && conversations.length === 0">
+        <span class="empty-icon">✉</span>
+        <strong>Aucune conversation</strong>
+        <p>Choisissez un contact ci-dessus pour commencer à discuter.</p>
+      </div>
+
+      <button
+        type="button"
+        class="conversation-item"
+        *ngFor="let conversation of conversations; trackBy: trackConversation"
+        [class.selected]="selectedConversation?.conversation_id === conversation.conversation_id"
+        (click)="openConversation(conversation)">
+
+        <span class="contact-avatar">
+          {{ conversation.other_user_name.charAt(0).toUpperCase() }}
+        </span>
+
+        <span class="conversation-info">
+          <span class="conversation-topline">
+            <strong>{{ conversation.other_user_name }}</strong>
+            <time *ngIf="conversation.last_message_at">
+              {{ conversation.last_message_at | date:'dd/MM HH:mm' }}
+            </time>
+          </span>
+
+          <span class="contact-role">
+            {{ conversation.other_user_role === 'admin' ? 'Administrateur' : 'Manager' }}
+          </span>
+
+          <span class="last-message">
+            {{ conversation.last_message || 'Commencez la conversation' }}
+          </span>
+        </span>
+
+        <span
+          class="unread-badge"
+          *ngIf="+conversation.unread_count > 0">
+          {{ conversation.unread_count }}
+        </span>
+      </button>
+    </aside>
+
+    <section class="chat-panel">
+      <ng-container *ngIf="selectedConversation as conversation; else noChat">
+        <header class="chat-header">
+          <span class="contact-avatar large">
+            {{ conversation.other_user_name.charAt(0).toUpperCase() }}
+          </span>
+
+          <div>
+            <h2>{{ conversation.other_user_name }}</h2>
+            <p>
+              {{ conversation.other_user_role === 'admin' ? 'Administrateur' : 'Manager' }}
+            </p>
+          </div>
+        </header>
+
+        <div class="messages-area">
+          <div class="messages-loading" *ngIf="loadingMessages">
+            Chargement des messages...
+          </div>
+
+          <div
+            class="chat-empty"
+            *ngIf="!loadingMessages && messages.length === 0">
+            Aucun message pour le moment. Envoyez le premier !
+          </div>
+
+          <div
+            class="message-row"
+            *ngFor="let message of messages; trackBy: trackMessage"
+            [class.own-message]="isOwnMessage(message)">
+
+            
+<div class="message-bubble">
+  <span class="sender-name" *ngIf="!isOwnMessage(message)">
+    {{ message.sender_name }}
+  </span>
+
+  <p>{{ message.body }}</p>
+
+  <!-- Dashboard context: only shown for contextual messages -->
+  
+<div class="message-context" *ngIf="message.context as context">
+  <div class="context-heading">
+    <span class="context-icon">↗</span>
+    <div class="context-heading-text">
+      <strong>Question sur le tableau de bord</strong>
+      <span class="context-page">{{ context.page }}</span>
+    </div>
+  </div>
+
+  <div class="context-detail">
+    <span class="context-label">INDICATEUR</span>
+    <span class="context-value">{{ context.metric }}</span>
+  </div>
+
+  <div class="context-detail" *ngIf="context.period">
+    <span class="context-label">PÉRIODE</span>
+    <span class="context-value">{{ context.period }}</span>
+  </div>
+
+  <div class="context-detail" *ngIf="context.filters">
+    <span class="context-label">FILTRES</span>
+    <div class="context-filters">
+      <div *ngFor="let filter of (context.filters | keyvalue)">
+        <strong>{{ filter.key }} :</strong>
+        {{ filter.value ?? 'Non renseigné' }}
+      </div>
+    </div>
+  </div>
+
+  
+<a
+  class="context-link"
+  [href]="
+    context.dashboardUrl && context.dashboardUrl.includes('?')
+      ? context.dashboardUrl
+      : (context.dashboardUrl || '/ventes') +
+        (context.period ? '?period=' + context.period : '')
+  ">
+  <span>Voir le tableau de bord</span>
+  <span aria-hidden="true">↗</span>
+</a>
+
+</div>
+
+
+  <time>{{ message.created_at | date:'dd/MM/yyyy HH:mm' }}</time>
+</div>
+
+          </div>
+        </div>
+
+        <form class="composer" (ngSubmit)="sendMessage()">
+          
+        <textarea
+  name="draft"
+  [(ngModel)]="draft"
+  rows="2"
+  maxlength="2000"
+  placeholder="Écrivez votre message..."
+  aria-label="Votre message">
+</textarea>
+
+
+          <div class="composer-footer">
+           <span>Utilisez le bouton Envoyer pour envoyer votre message.</span>
+            <button
+              type="submit"
+              class="send-button"
+              [disabled]="!draft.trim() || draft.trim().length > 2000 || sending">
+              {{ sending ? 'Envoi...' : 'Envoyer ↗' }}
+            </button>
+          </div>
+        </form>
+      </ng-container>
+
+      <ng-template #noChat>
+        <div class="welcome-chat">
+          <div class="welcome-icon">✉</div>
+          <h2>Votre espace de messagerie</h2>
+          <p>Sélectionnez une conversation ou choisissez un contact pour commencer.</p>
+        </div>
+      </ng-template>
+    </section>
+  </div>
+</div>

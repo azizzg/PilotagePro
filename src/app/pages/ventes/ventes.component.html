@@ -1,0 +1,273 @@
+
+<section class="sales-page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">ANALYSE COMMERCIALE</p>
+      <h2>Analyse des ventes</h2>
+      <p class="description">
+        Suivez le chiffre d'affaires, les volumes vendus et
+        l'évolution des performances commerciales.
+      </p>
+    </div>
+
+    <span class="report-badge">Rapport Power BI</span>
+  </div>
+
+  <!-- Contextual messaging -->
+  <div class="question-toolbar" *ngIf="canAskQuestion">
+    <div class="question-toolbar-text">
+      <h3>Une question sur les ventes ?</h3>
+      <p>
+        Partagez un indicateur et posez votre question à un
+        administrateur ou à un responsable.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="question-toggle"
+      (click)="openQuestionForm()"
+      *ngIf="!showQuestionForm">
+      <span aria-hidden="true">✉</span>
+      Poser une question
+    </button>
+  </div>
+
+  <div class="question-form-card" *ngIf="showQuestionForm">
+    <div class="question-form-heading">
+      <div>
+        <p class="eyebrow">MESSAGERIE CONTEXTUELLE</p>
+        <h3>Nouvelle question sur les ventes</h3>
+        <p class="form-description">
+          Le destinataire recevra votre question avec le contexte
+          du tableau de bord.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="close-form"
+        aria-label="Fermer le formulaire"
+        (click)="closeQuestionForm()">
+        ✕
+      </button>
+    </div>
+
+    <form (ngSubmit)="sendQuestion()">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="recipient">Destinataire *</label>
+
+          <select
+            id="recipient"
+            name="recipient"
+            [(ngModel)]="selectedRecipientId"
+            required
+            [disabled]="isLoadingContacts || isSending">
+            <option [ngValue]="null" disabled>
+              Choisir un destinataire
+            </option>
+
+            <option
+              *ngFor="let contact of contacts"
+              [ngValue]="contact.id">
+              {{ contact.full_name }}
+              — {{ contact.role === 'admin'
+                ? 'Administrateur'
+                : 'Responsable' }}
+            </option>
+          </select>
+
+          <span class="field-hint" *ngIf="isLoadingContacts">
+            Chargement des contacts...
+          </span>
+        </div>
+
+        <div class="form-field">
+          <label for="metric">Indicateur concerné *</label>
+
+          <select
+            id="metric"
+            name="metric"
+            [(ngModel)]="selectedMetric"
+            required
+            [disabled]="isSending">
+            <option *ngFor="let metric of metrics" [ngValue]="metric">
+              {{ metric }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-field full-width">
+          <label for="period">Période concernée (facultatif)</label>
+
+          <input
+            id="period"
+            name="period"
+            type="text"
+            [(ngModel)]="selectedPeriod"
+            placeholder="Ex. : Janvier 2026, premier trimestre..."
+            maxlength="100"
+            [disabled]="isSending">
+        </div>
+        
+<div class="form-field">
+  <label for="category">Catégorie (facultatif)</label>
+
+  <select
+    id="category"
+    name="category"
+    [(ngModel)]="selectedCategory"
+    (ngModelChange)="onCategoryChange()"
+    [disabled]="isSending || isLoadingFilterOptions">
+    <option value="">Toutes les catégories</option>
+
+    <option
+      *ngFor="let category of categories"
+      [ngValue]="category">
+      {{ category }}
+    </option>
+  </select>
+</div>
+
+<div class="form-field">
+  <label for="subcategory">Sous-catégorie (facultatif)</label>
+
+  <select
+    id="subcategory"
+    name="subcategory"
+    [(ngModel)]="selectedSubcategory"
+    [disabled]="
+      isSending ||
+      isLoadingFilterOptions ||
+      !selectedCategory
+    ">
+    <option value="">Toutes les sous-catégories</option>
+
+    <option
+      *ngFor="let subcategory of availableSubcategories"
+      [ngValue]="subcategory">
+      {{ subcategory }}
+    </option>
+  </select>
+</div>
+
+<div class="form-field full-width">
+  <label for="city">Ville (facultatif)</label>
+
+  <select
+    id="city"
+    name="city"
+    [(ngModel)]="selectedCity"
+    [disabled]="isSending || isLoadingFilterOptions">
+    <option value="">Toutes les villes</option>
+
+    <option *ngFor="let city of cities" [ngValue]="city">
+      {{ city }}
+    </option>
+  </select>
+
+  <span class="field-hint" *ngIf="isLoadingFilterOptions">
+    Chargement des filtres...
+  </span>
+</div>
+
+        <div class="form-field full-width">
+          <label for="question">Votre question *</label>
+
+          <textarea
+            id="question"
+            name="question"
+            [(ngModel)]="question"
+            placeholder="Ex. : Pourquoi le chiffre d'affaires a-t-il diminué pendant cette période ?"
+            rows="4"
+            maxlength="2000"
+            required
+            [disabled]="isSending"></textarea>
+
+          <span class="field-hint">
+            {{ question.length }} / 2000 caractères
+          </span>
+        </div>
+      </div>
+
+      <div class="context-preview">
+        <span class="context-icon" aria-hidden="true">↗</span>
+        <div>
+          <strong>Contexte joint au message</strong>
+          
+          <p>
+          Page : Analyse des ventes ·
+          Indicateur : {{ selectedMetric }}
+
+          <span *ngIf="selectedPeriod.trim()">
+          · Période : {{ selectedPeriod }}
+          </span>
+
+          <span *ngIf="selectedCategory">
+          · Catégorie : {{ selectedCategory }}
+          </span>
+
+          <span *ngIf="selectedSubcategory">
+          · Sous-catégorie : {{ selectedSubcategory }}
+          </span>
+
+          <span *ngIf="selectedCity">
+          · Ville : {{ selectedCity }}
+          </span>
+          </p>
+
+        </div>
+      </div>
+
+      <p class="form-error" *ngIf="errorMessage" role="alert">
+        {{ errorMessage }}
+      </p>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="closeQuestionForm()"
+          [disabled]="isSending">
+          Annuler
+        </button>
+
+        <button
+          type="submit"
+          class="send-button"
+          [disabled]="isSending || isLoadingContacts || contacts.length === 0">
+          {{ isSending ? 'Envoi en cours...' : 'Envoyer la question' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <p class="success-message" *ngIf="successMessage" role="status">
+    ✓ {{ successMessage }}
+  </p>
+
+  <!-- Existing Power BI report -->
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <h3>Tableau de bord des ventes</h3>
+        <p>
+          Explorez les indicateurs et utilisez les filtres interactifs.
+        </p>
+      </div>
+
+      <span class="live-indicator">● Rapport intégré</span>
+    </div>
+
+    <div class="report-frame">
+      <iframe
+        *ngIf="reportUrl"
+        [src]="reportUrl"
+        title="Tableau de bord Power BI — Analyse des ventes"
+        frameborder="0"
+        allowfullscreen="true">
+      </iframe>
+    </div>
+  </div>
+</section>
