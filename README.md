@@ -4,6 +4,14 @@ Projet de fin d'études (ESPRIT, option ERP-BI), réalisé chez **Bee Coders** e
 
 PilotagePro est une plateforme décisionnelle pour un réseau de 10 magasins. Elle réunit un entrepôt de données, des tableaux de bord, des modèles de prévision des ventes et une application web avec un assistant basé sur un LLM local.
 
+## Aperçu
+
+| Tableau de bord des ventes | Prévisions des ventes |
+|---|---|
+| ![Tableau de bord des ventes](docs/app-dashboard-ventes.jpg) | ![Prévisions des ventes](docs/app-previsions.jpg) |
+| **Carte des magasins** | **Assistant commercial IA** (accès limité au magasin de l'utilisateur) |
+| ![Carte des magasins](docs/app-carte-magasins.jpg) | ![Assistant IA](docs/app-assistant-ia.jpg) |
+
 ## Fonctionnalités
 
 - Tableaux de bord des ventes, clients, produits et magasins (graphiques Chart.js, carte Leaflet)
@@ -25,6 +33,22 @@ Sources (Excel)  →  ETL Talend  →  Data warehouse en étoile (MySQL/MariaDB)
                                                     ▼
                                          Frontend Angular 19
 ```
+
+![Architecture globale](docs/architecture.png)
+
+### Chargement des données avec Talend
+
+![Jobs Talend](docs/talend-etl.png)
+
+### Résultats des prévisions
+
+Le meilleur modèle est choisi par magasin et par indicateur selon la MAE et la RMSE.
+
+![Résultats des prévisions mensuelles](docs/previsions-mensuelles.png)
+
+### Cas d'utilisation
+
+![Diagramme de cas d'utilisation](docs/cas-utilisation.png)
 
 ## Technologies
 
